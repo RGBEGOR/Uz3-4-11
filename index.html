@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Развитие физкультуры и спорта в Республике Узбекистан</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    /* ===== Выделение целого предложения (hover-подсказка) ===== */
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+
+    /* Popover */
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(380px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{
+      margin:0;
+      font-size:14px;
+      line-height:1.35;
+      color:rgba(234,240,248,.92);
+    }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    /* ===== Мини-таймлайн ===== */
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 100px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .mini-timeline .tl-year{
+      font-weight:800;
+      color:#fff;
+      font-size:14px;
+      letter-spacing:.3px;
+      opacity:.95;
+    }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:12px;
+      transform:translateX(-50%);
+      width:2px;
+      height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    /* ===== Таблица ===== */
+    .table-wrap{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      overflow:hidden;
+      background:rgba(15,27,43,.28);
+      box-shadow:0 10px 26px rgba(0,0,0,.22);
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+    }
+    thead th{
+      text-align:left;
+      padding:12px 12px;
+      background:rgba(212,175,55,.10);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      color:#fff;
+      font-weight:800;
+    }
+    tbody td{
+      padding:10px 12px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      color:rgba(234,240,248,.92);
+      vertical-align:top;
+    }
+    tbody tr:last-child td{ border-bottom:none; }
+    .td-muted{ color:rgba(183,195,214,.95); }
+
+    /* ===== Термины ===== */
+    .terms{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .term-card{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:12px;
+      background:rgba(15,27,43,.28);
+      box-shadow:0 10px 26px rgba(0,0,0,.20);
+    }
+    .term-card h3{
+      margin:0 0 6px 0;
+      font-size:15px;
+      color:#fff;
+    }
+    .term-card p{
+      margin:0;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+      line-height:1.35;
+    }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{
+      text-align:center;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+    }
+
+    @media (max-width: 740px){
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 92px 14px 1fr; }
+      .terms{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>6.2. Развитие физкультуры и спорта в  Узбекистане</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Государственная поддержка спорта</h2>
+      <p>
+        После обретения независимости в Узбекистане физкультуре и спорту стали уделять
+        <span class="mark" data-title="Смысл" data-desc="Спорт рассматривался как часть государственной политики: здоровье населения, воспитание молодёжи, престиж страны на международной арене.">
+          особое внимание на государственном уровне
+        </span>
+        — наравне с культурой, образованием и наукой.
+      </p>
+
+      <p>
+        Постоянная поддержка и рост финансирования стали одним из факторов, благодаря которым спортсмены страны
+        <span class="mark" data-title="Почему это важно" data-desc="Без инфраструктуры, тренеров и системы отбора трудно выигрывать на международных соревнованиях — талантам нужен «трамплин», а не только мотивация.">
+          успешно выступали на международных соревнованиях
+        </span>.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Государственная поддержка спорта" title="Государственная поддержка спорта">
+        <div class="caption">Независимость → приоритет спорта: поддержка, финансирование, новые программы</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Закон и нормативная база</h2>
+      <p>
+        В 1992 году на IX сессии Олий Мажлиса Республики Узбекистан был принят
+        <span class="mark" data-title="1992" data-desc="Закон «О физической культуре и спорте» закрепил правовые основы развития спорта и физвоспитания в стране.">
+          Закон «О физической культуре и спорте»
+        </span>.
+      </p>
+
+      <p>
+        После внесения изменений и дополнений он был утверждён в новой редакции в
+        <span class="mark" data-title="2015" data-desc="Новая редакция закона усилила правовую базу и дала дополнительный импульс развитию спортивной сферы.">
+          2015 году
+        </span>,
+        что послужило дальнейшему развитию спорта.
+      </p>
+
+      <div class="table-wrap" aria-label="Ключевые решения и их роль">
+        <table>
+          <thead>
+            <tr>
+              <th>Решение</th>
+              <th>Когда</th>
+              <th>Значение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Закон «О физической культуре и спорте»</td>
+              <td class="td-muted">1992</td>
+              <td>Правовые основы развития физкультуры и спорта</td>
+            </tr>
+            <tr>
+              <td>Новая редакция закона</td>
+              <td class="td-muted">2015</td>
+              <td>Обновление норм с учётом новых задач и практики</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Спортивные школы и инфраструктура</h2>
+      <p>
+        В республике действует система подготовки спортсменов:
+        <span class="mark" data-title="Факт" data-desc="Сеть спортивных учреждений охватывает детей и молодёжь: школы, колледжи олимпийского резерва и школы спортивного мастерства.">
+          536 детско-юношеских спортивных школ
+        </span>,
+        5 колледжей олимпийского резерва и 8 республиканских высших школ спортивного мастерства.
+      </p>
+
+      <p>
+        10 августа 2017 года было подписано постановление
+        <span class="mark" data-title="10.08.2017" data-desc="Документ был направлен на совершенствование деятельности Узбекского государственного института физической культуры; институт перебазировали в Чирчик.">
+          о совершенствовании деятельности Узбекского государственного института физической культуры
+        </span>,
+        и институт был перебазирован в Чирчик.
+      </p>
+
+      <p>
+        Начиная с 2017–2018 учебного года в институте организовали
+        <span class="mark" data-title="Термин" data-desc="Заочное обучение — форма обучения, при которой студент учится дистанционно/самостоятельно и периодически проходит сессии в вузе.">
+          заочное отделение
+        </span>.
+      </p>
+
+      <p>
+        Также была проделана большая работа по развитию материально-технической базы:
+        в Ташкенте и регионах построили спортивные комплексы, отвечающие международным требованиям
+        (например, «Юнусабад», «Жар», «Бунёдкор», «Пахлавон» и др.).
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Спортивные комплексы и инфраструктура" title="Спортивные комплексы и инфраструктура">
+        <div class="caption">Инфраструктура: школы, колледжи резерва, комплексы в столице и регионах</div>
+      </div>
+
+      <div class="table-wrap" aria-label="Система подготовки спортсменов (примеры)">
+        <table>
+          <thead>
+            <tr>
+              <th>Звено системы</th>
+              <th>Масштаб</th>
+              <th>Роль</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Детско-юношеские спортивные школы</td>
+              <td class="td-muted">536</td>
+              <td>Массовая подготовка, отбор и развитие навыков с раннего возраста</td>
+            </tr>
+            <tr>
+              <td>Колледжи олимпийского резерва</td>
+              <td class="td-muted">5</td>
+              <td>Подготовка перспективных спортсменов к высокому уровню</td>
+            </tr>
+            <tr>
+              <td>Высшие школы спортивного мастерства</td>
+              <td class="td-muted">8</td>
+              <td>Подготовка высококвалифицированных спортсменов</td>
+            </tr>
+            <tr>
+              <td>Институт физической культуры</td>
+              <td class="td-muted">решения 2017–2018</td>
+              <td>Повышение эффективности подготовки кадров (в т.ч. заочное обучение)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Госкомитет и управление сферой спорта</h2>
+      <p>
+        Согласно Указу Президента в марте 2018 года был организован
+        <span class="mark" data-title="март 2018" data-desc="Госкомитет по физкультуре и спорту усилил управление и координацию развития спортивной сферы.">
+          Государственный комитет Республики Узбекистан по физкультуре и спорту
+        </span>.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Управление и координация спорта" title="Управление и координация спорта">
+        <div class="caption">Управление: решения, координация, поддержка программ и инфраструктуры</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Трёхуровневые спортивные игры</h2>
+      <p>
+        В годы независимости спорт активно популяризировали через
+        <span class="mark" data-title="Три уровня" data-desc="Система турниров охватывает школьников, учащихся колледжей/лицеев и студентов вузов.">
+          трёхуровневые спортивные игры
+        </span>:
+        «Умид нихоллари» (школы), «Баркамол авлод» (колледжи/лицеи) и «Универсиада» (вузы).
+      </p>
+
+      <p>
+        Эти соревнования проводят
+        <span class="mark" data-title="Периодичность" data-desc="Турниры «Умид нихоллари», «Баркамол авлод» и «Универсиада» проводятся каждые 3 года (в материале указан именно такой цикл).">
+          каждые 3 года
+        </span>,
+        а их цель — пропаганда здорового образа жизни и подготовка достойных кандидатов для сборной страны.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Трёхуровневые турниры" title="Трёхуровневые турниры">
+        <div class="caption">Турниры: школа → колледж/лицей → вуз (здоровый образ жизни + отбор в сборную)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Женский спорт и международные успехи</h2>
+      <p>
+        В последние годы государство уделяет серьёзное внимание развитию женского спорта
+        (например, художественной гимнастике и синхронному плаванию).
+        Растёт число женщин и девушек, регулярно занимающихся физкультурой и спортом.
+      </p>
+
+      <p>
+        Узбекистан занял достойное место на мировом уровне в ряде видов спорта:
+        <span class="mark" data-title="Примеры" data-desc="В материале названы кураш, теннис, шахматы и бокс — направления, где отмечены заметные достижения.">
+          кураш, теннис, шахматы, бокс
+        </span>.
+        Среди известных успехов отмечаются победы на спортивных аренах (например, Ироды Тулягановой в теннисе,
+        Руслана Чагаева, Артура Григоряна и Мухаммадкодира Абдуллаева в боксе).
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K5.png" alt="Достижения в спорте" title="Достижения в спорте">
+        <div class="caption">Успехи: развитие разных видов спорта и рост участия молодёжи и девушек</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Кураш и олимпийское движение</h2>
+      <p>
+        Независимость создала условия для возрождения национальных видов спорта и их международного признания.
+        Уже в 1992 году были проведены первые международные соревнования по курашу,
+        а также организована
+        <span class="mark" data-title="1992" data-desc="В 1992 году в Узбекистане была организована Федерация кураша.">
+          Федерация кураша
+        </span>
+        (в 2001 году — Федерация кураша на поясах).
+      </p>
+
+      <p>
+        По специальному Указу Президента в сентябре 1998 года в Ташкенте была создана
+        <span class="mark" data-title="сентябрь 1998" data-desc="Международная ассоциация кураша была организована при участии представителей 28 государств Азии, Африки и Европы.">
+          Международная ассоциация кураша
+        </span>.
+        К 2016 году в разных странах действовало более 120 федераций ассоциации.
+      </p>
+
+      <p>
+        В сентябре 1993 года на 101 сессии Международного Олимпийского Комитета Национальный Олимпийский Комитет Республики Узбекистан
+        <span class="mark" data-title="сентябрь 1993" data-desc="Получение полного признания НОК открыло путь к полноценному участию в олимпийском движении.">
+          получил полное признание
+        </span>.
+        В августе 1996 года в Ташкенте был организован Музей Олимпийской славы.
+      </p>
+
+      <p>
+        В 2016 году Олимпийские игры в Рио-де-Жанейро стали самыми успешными в истории страны:
+        особенно выделились боксеры (7 медалей), а тяжелоатлет Руслан Нуриддинов установил олимпийский рекорд и завоевал золото.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K6.png" alt="Кураш и Олимпиада" title="Кураш и Олимпиада">
+        <div class="caption">Кураш: международное признание; Олимпиада: признание НОК (1993) и успехи (2016)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Футбол и известные достижения</h2>
+      <p>
+        В годы независимости внимание футболу было доведено до уровня государственной политики.
+        Президентом страны были приняты постановления:
+        <span class="mark" data-title="1993 / 1996 / 2006" data-desc="В материале указаны три ключевых документа: 1993, 1996 и 2006 годы — для развития массового и профессионального футбола.">
+          1993, 1996 и 2006 годов
+        </span>,
+        направленные на развитие футбола, укрепление материальной базы и подготовку молодых игроков.
+      </p>
+
+      <p>
+        Отдельно отмечаются достижения сборной:
+        1994 — победа олимпийской сборной на Азиатских играх;
+        2012 — победа на юношеском чемпионате Азии (до 17 лет);
+        2018 — чемпион Азии среди команд до 23 лет.
+      </p>
+
+      <p>
+        Узбекский арбитр Равшан Эрматов получил статус рефери ФИФА (2003),
+        с 2008 по 2014 год пять раз признавался лучшим арбитром Азии,
+        а в 2011 году был назван «Лучшим арбитром мира».
+      </p>
+
+      <div class="table-wrap" aria-label="Футбол: ключевые достижения (по материалу)">
+        <table>
+          <thead>
+            <tr>
+              <th>Событие</th>
+              <th>Год</th>
+              <th>Итог</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Азиатские игры (олимпийская сборная)</td>
+              <td class="td-muted">1994</td>
+              <td>Победа, главный трофей</td>
+            </tr>
+            <tr>
+              <td>Чемпионат Азии U-17</td>
+              <td class="td-muted">2012</td>
+              <td>Победа</td>
+            </tr>
+            <tr>
+              <td>Чемпионат Азии U-23</td>
+              <td class="td-muted">2018</td>
+              <td>Победа, титул чемпионов Азии</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Пояснение терминов</h2>
+      <div class="terms" aria-label="Термины по теме">
+        <div class="term-card">
+          <h3>Физическая культура</h3>
+          <p>Система занятий и привычек, направленных на укрепление здоровья, развитие физических качеств и активный образ жизни.</p>
+        </div>
+        <div class="term-card">
+          <h3>Кураш</h3>
+          <p>Национальный вид борьбы; в годы независимости получил международное признание и развитую федеративную систему.</p>
+        </div>
+        <div class="term-card">
+          <h3>Олимпизм</h3>
+          <p>Идеи и ценности олимпийского движения: честная борьба, уважение, развитие спорта и международного сотрудничества.</p>
+        </div>
+        <div class="term-card">
+          <h3>Заочное обучение</h3>
+          <p>Форма обучения, при которой студент учится преимущественно самостоятельно и периодически проходит очные сессии.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Таймлайн</h2>
+
+      <div class="mini-timeline" aria-label="Мини-таймлайн: Спорт в Узбекистане (1992–2018)">
+        <div class="tl-row">
+          <div class="tl-year">1992</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Закон:</strong> принят Закон «О физической культуре и спорте»; создана Федерация кураша.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">сент. 1993</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>НОК:</strong> Национальный Олимпийский Комитет получил полное признание МОК.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1994</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Футбол:</strong> победа олимпийской сборной на Азиатских играх.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">авг. 1996</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Олимпиада:</strong> организован Музей Олимпийской славы в Ташкенте.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">сент. 1998</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Кураш:</strong> создана Международная ассоциация кураша (участие представителей 28 государств).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">с 2000</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Турниры:</strong> регулярные трёхуровневые игры («Универсиада», «Баркамол авлод», «Умид нихоллари»).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2003</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Кураш:</strong> включён в программу Азиатских игр (по материалу — решение Азиатского Олимпийского совета).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2015</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Закон:</strong> утверждён в новой редакции (после изменений и дополнений).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2016</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Рио:</strong> самые успешные летние Олимпийские игры; заметные успехи в боксе и тяжёлой атлетике.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">10.08.2017</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Институт:</strong> решение о совершенствовании деятельности; перебазирование в Чирчик.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2017–2018</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Обучение:</strong> организация заочного отделения в институте физкультуры.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">март 2018</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Госкомитет:</strong> создан Госкомитет по физкультуре и спорту.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Popover -->
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Ключевой факт</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведи на выделенное — появится подсказка. На телефоне: тап.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT — Развитие физкультуры и спорта в  Узбекистане
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+
+      const DEFAULT_DESC = "Это ключевой факт: запомните формулировку и (если есть) дату — они часто используются в проверочных работах.";
+
+      let hideTimer = null;
+      let lockedByTap = false;
+
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 120) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || "Важно";
+        tpBadge.textContent = "Ключевой факт";
+        tpDesc.textContent  = el.getAttribute('data-desc') || DEFAULT_DESC;
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!pop.classList.contains('show')) pop.style.display = 'none';
+        }, 140);
+      }
+
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!lockedByTap) hide();
+        }, 120);
+      }
+
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          lockedByTap = false;
+          clearTimeout(hideTimer);
+          showFor(el);
+        });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) {
+            lockedByTap = false;
+            hide();
+          } else {
+            lockedByTap = true;
+            showFor(t);
+          }
+        } else {
+          lockedByTap = false;
+          hide();
+        }
+      }, {passive:true});
+
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape'){ lockedByTap = false; hide(); }
+      });
+    })();
+  </script>
+</body>
+</html>
